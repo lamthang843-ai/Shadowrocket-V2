@@ -22,7 +22,7 @@
 
         obj.Attention = "Chúc mừng bạn! Vui lòng không bán hoặc chia sẻ cho người khác!";
         
-        // Đã đổi tên biến thành lamthang_sub
+    
         var lamthang_sub = {
             is_sandbox: false, ownership_type: "PURCHASED", billing_issues_detected_at: null,
             period_type: "normal", expires_date: "2099-12-18T01:04:17Z", grace_period_expires_date: null,
@@ -30,7 +30,7 @@
             purchase_date: "2024-07-28T01:04:17Z", store: "app_store"
         };
         
-        // Đã đổi tên biến thành lamthang_ent
+        
         var lamthang_ent = {
             grace_period_expires_date: null, purchase_date: "2024-07-28T01:04:17Z",
             product_identifier: "com.lamthang843.premium.yearly", expires_date: "2099-12-18T01:04:17Z"
