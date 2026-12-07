@@ -3,11 +3,16 @@
 // Developer: DevBi-zero
 // Version: 2.0.0
 // Module: HTTP Request
+/**************************************
+ * > deleteHeader by lamthang843-ai
+ **************************************/
 (function () {
-    var h = $request.headers || {};
-    delete h["If-None-Match"];
-    delete h["If-Modified-Since"];
-    delete h["X-RevenueCat-ETag"];
-    delete h["Accept-Encoding"];
-    $done({ headers: h });
+    const version = 'V1.0.2';
+    function setHeaderValue(e, a, d) {
+        var r = a.toLowerCase();
+        r in e ? e[r] = d : e[a] = d;
+    }
+    var modifiedHeaders = $request.headers;
+    setHeaderValue(modifiedHeaders, "X-RevenueCat-ETag", "");
+    $done({ headers: modifiedHeaders });
 })();
