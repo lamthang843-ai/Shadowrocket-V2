@@ -1,11 +1,10 @@
 #!name=DevBi-zero V2
 #!desc=HTTP API Research by @lamthang843-ai
-#!url=https://raw.githubusercontent.com/lamthang843-ai/Shadowrocket-V2/main/modules/DevBi.sgmodule
 
 [Script]
-DevBiRequest = type=http-request,pattern=^https:\/\/api\.revenuecat\.com\/.+|^https:\/\/api\.locket\.com\/.+$,script-path=https://raw.githubusercontent.com/lamthang843-ai/Shadowrocket-V2/main/js/request.js,timeout=60
+revenuecat = type=http-response, pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers\/[^/]+$), script-path=https://raw.githubusercontent.com/lamthang843-ai/Shadowrocket-V2/main/js/response.js, requires-body=true, max-size=-1, timeout=60
 
-DevBiResponse = type=http-response,pattern=^https:\/\/api\.revenuecat\.com\/.+|^https:\/\/api\.locket\.com\/.+$,script-path=https://raw.githubusercontent.com/lamthang843-ai/Shadowrocket-V2/main/js/response.js,requires-body=true,max-size=-1,timeout=60
+deleteHeader = type=http-request, pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers), script-path=https://raw.githubusercontent.com/lamthang843-ai/Shadowrocket-V2/main/js/request.js, timeout=60
 
 [MITM]
-hostname = %APPEND% api.locket.com, api.revenuecat.com
+hostname = %APPEND% api.revenuecat.com
