@@ -1,10 +1,8 @@
-// Author: @lamthang843-ai
-// Module: Locket Caption Text Replace
 (function () {
     var body = $response.body;
-    if (!body) { $done({}); return; }
-
+    if (!body || typeof body !== "string") { $done({}); return; }
     
+    // Thay thế trực tiếp chuỗi chữ, không cần quan tâm cấu trúc JSON
     var newBody = body
         .replace(/OOTD/g, "DevBi")
         .replace(/Quẩy thôi!/g, "DevBi")
