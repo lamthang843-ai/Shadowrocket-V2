@@ -1,5 +1,5 @@
 // Author: @lamthang843-ai
-// Module: Locket Caption Injector
+// Module: Locket Caption Injector V2
 (function () {
     var body = $response.body;
     if (!body || typeof body !== "string") { $done({}); return; }
@@ -12,20 +12,31 @@
 
         function injectCaption(data) {
             if (!data || typeof data !== 'object' || injected) return;
+            
             for (var key in data) {
-                // Chỉ tìm mảng có chứa object text/title
-                if (Array.isArray(data[key]) && data[key].length > 0) {
-                    var firstItem = data[key][0];
-                    if (firstItem && typeof firstItem === 'object' && (firstItem.text || firstItem.title)) {
-                        try {
-                            var newItem = JSON.parse(JSON.stringify(firstItem));
-                            if (newItem.id) newItem.id = "devbi_custom_" + Math.floor(Math.random() * 99999);
-                            if (newItem.text) newItem.text = "DevBi";
-                            if (newItem.title) newItem.title = "DevBi";
-                            data[key].push(newItem);
-                            injected = true;
-                            return;
-                        } catch (err) {}
+                if (Array.isArray(data[key])) {
+                    for (var i = 0; i < data[key].length; i++) {
+                        var itemStr = JSON.stringify(data[key][i]);
+                        
+                        // Tìm chính xác object chứa chữ OOTD hoặc Quẩy thôi
+                        if (itemStr.includes("OOTD") || itemStr.includes("Quẩy thôi!")) {
+                            try {
+                                var newItem = JSON.parse(itemStr);
+                                // Đổi toàn bộ chữ trong object thành DevBi
+                                for (var k in newItem) {
+                                    if (typeof newItem[k] === 'string' && (newItem[k].includes("OOTD") || newItem[k].includes("Quẩy thôi!"))) {
+                                        newItem[k] = "DevBi";
+                                    }
+                                    // Đổi ID để không trùng
+                                    if (k.toLowerCase().includes("id")) {
+                                        newItem[k] = "devbi_custom_" + Math.floor(Math.random() * 99999);
+                                    }
+                                }
+                                data[key].push(newItem);
+                                injected = true;
+                                return;
+                            } catch (err) {}
+                        }
                     }
                 } else if (typeof data[key] === 'object') {
                     injectCaption(data[key]);
