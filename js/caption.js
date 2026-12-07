@@ -1,53 +1,42 @@
 // Author: @lamthang843-ai
-// Module: Locket Caption Injector V3
+// Module: Locket Caption Override
 (function () {
     var body = $response.body;
-    var url = $request.url;
-    
-    // Ghi log để kiểm tra
-    console.log("=== DEVBI SCRIPT BẮT ĐƯỢC URL: " + url);
-
     if (!body || typeof body !== "string") { $done({}); return; }
     var s = body.trim();
     if (!s || (s.charAt(0) !== "{" && s.charAt(0) !== "[")) { $done({}); return; }
 
     try {
         var obj = JSON.parse(s);
-        var injected = false;
+        var modified = false;
 
-        function injectCaption(data) {
-            if (!data || typeof data !== 'object' || injected) return;
+        function overrideCaptions(data) {
+            if (!data || typeof data !== 'object') return;
             
             for (var key in data) {
                 if (Array.isArray(data[key]) && data[key].length > 0) {
                     var firstItem = data[key][0];
                     
-                    // Quét mù: Nếu thấy object có chữ (text, title, name, label)
+                    // Tìm mảng chứa các nút Decorative
                     if (firstItem && typeof firstItem === 'object') {
-                        var hasText = firstItem.text || firstItem.title || firstItem.name || firstItem.label;
+                        var hasText = firstItem.text || firstItem.title || firstItem.label;
                         if (hasText) {
-                            try {
-                                var newItem = JSON.parse(JSON.stringify(firstItem));
-                                if (newItem.id) newItem.id = "devbi_" + Math.floor(Math.random() * 99999);
-                                if (newItem.text) newItem.text = "DevBi";
-                                if (newItem.title) newItem.title = "DevBi";
-                                if (newItem.name) newItem.name = "DevBi";
-                                if (newItem.label) newItem.label = "DevBi";
-                                
-                                data[key].push(newItem);
-                                injected = true;
-                                console.log("=== ĐÃ CHÈN DEVBI VÀO KEY: " + key);
-                                return;
-                            } catch (err) { console.log("Lỗi chèn: " + err); }
+                            // Quét qua toàn bộ các nút trong mảng và đổi chữ
+                            for (var i = 0; i < data[key].length; i++) {
+                                if (data[key][i].text) data[key][i].text = "DevBi " + (i + 1);
+                                if (data[key][i].title) data[key][i].title = "DevBi " + (i + 1);
+                                if (data[key][i].label) data[key][i].label = "DevBi " + (i + 1);
+                                modified = true;
+                            }
                         }
                     }
                 } else if (typeof data[key] === 'object') {
-                    injectCaption(data[key]);
+                    overrideCaptions(data[key]);
                 }
             }
         }
         
-        injectCaption(obj);
+        overrideCaptions(obj);
         $done({ body: JSON.stringify(obj) });
     } catch (e) {
         $done({});
