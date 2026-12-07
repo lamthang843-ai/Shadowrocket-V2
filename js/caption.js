@@ -12,11 +12,10 @@
 
         function injectCaption(data) {
             if (!data || typeof data !== 'object' || injected) return;
-            
             for (var key in data) {
+                // Chỉ tìm mảng có chứa object text/title
                 if (Array.isArray(data[key]) && data[key].length > 0) {
                     var firstItem = data[key][0];
-                    // Nhận diện mảng Caption (có chứa text hoặc title)
                     if (firstItem && typeof firstItem === 'object' && (firstItem.text || firstItem.title)) {
                         try {
                             var newItem = JSON.parse(JSON.stringify(firstItem));
